@@ -31,6 +31,9 @@ jobs:
 
       - name: Setup PHP
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        # PHPStan 1.x cannot parse property hooks in symfony/http-foundation 8.x (PHP >= 8.4)
+        with:
+          php-version: '8.3'
 
       - name: Install dependencies
         run: composer install --no-progress --no-interaction --prefer-dist
